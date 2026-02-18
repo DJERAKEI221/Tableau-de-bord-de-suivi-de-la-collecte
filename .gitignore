@@ -1,0 +1,8 @@
+# Fichiers contenant des secrets (ne pas committer)
+.Renviron
+config.yml
+
+# R
+.RData
+.Rhistory
+.Rproj.user/

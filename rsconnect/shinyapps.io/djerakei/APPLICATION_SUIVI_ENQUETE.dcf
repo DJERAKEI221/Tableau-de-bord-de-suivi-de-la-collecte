@@ -1,0 +1,13 @@
+name: APPLICATION_SUIVI_ENQUETE
+title: APPLICATION_SUIVI_ENQUETE
+username: djerakei
+account: djerakei
+server: shinyapps.io
+hostUrl: https://api.shinyapps.io/v1
+appId: 16699447
+bundleId: 11595909
+url: https://djerakei.shinyapps.io/APPLICATION_SUIVI_ENQUETE/
+version: 1
+asMultiple: FALSE
+asStatic: FALSE
+ignoredFiles: .RData|.Renviron.example|config.yml.example|docs/ACCES_API_KOBO.md|docs/KOBO_REST_SERVICE.md|docs/OU_METTRE_INFOS_API.md|edited_submissions.csv|Projet final ISE2 2025-2026.pdf|Questionnaire.xlsx
