@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manuel utilisateur — Tableau de Bord Suivi de la Collecte</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; color: #2C3E50; background: #f8f9fa; }
+    .manual { max-width: 900px; margin: 0 auto; background: #fff; box-shadow: 0 4px 24px rgba(0,0,0,.08); }
+    .cover { background: linear-gradient(135deg, #2C3E50 0%, #1a252f 100%); color: #ffffff; padding: 48px 40px; text-align: center; }
+    .cover .cover-logo { max-height: 72px; margin-bottom: 20px; display: block; margin-left: auto; margin-right: auto; }
+    .cover h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; letter-spacing: 0.5px; color: #ffffff; }
+    .cover .subtitle { font-size: 16px; margin-bottom: 24px; color: #ffffff; opacity: 1; }
+    .cover .badge { display: inline-block; background: #18BC9C; color: #fff; padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; }
+    .toc { padding: 32px 40px; background: #f0f4f8; border-bottom: 3px solid #18BC9C; }
+    .toc h2 { font-size: 18px; color: #2C3E50; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+    .toc h2 i { color: #18BC9C; }
+    .toc ul { list-style: none; }
+    .toc li { padding: 6px 0; border-bottom: 1px solid #e0e6eb; }
+    .toc li:last-child { border-bottom: none; }
+    .toc a { color: #2C3E50; text-decoration: none; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+    .toc a:hover { color: #18BC9C; }
+    .toc a i { width: 20px; color: #18BC9C; }
+    section { padding: 28px 40px; border-bottom: 1px solid #eee; }
+    section:last-of-type { border-bottom: none; }
+    h2 { font-size: 20px; color: #2C3E50; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 3px solid #18BC9C; display: flex; align-items: center; gap: 10px; }
+    h2 i { color: #18BC9C; }
+    h3 { font-size: 16px; color: #34495e; margin: 20px 0 10px; }
+    p { margin-bottom: 12px; color: #444; }
+    ul, ol { margin: 12px 0 12px 24px; }
+    li { margin-bottom: 6px; }
+    .step { background: #f8fbfa; border-left: 4px solid #18BC9C; padding: 12px 16px; margin: 12px 0; border-radius: 0 8px 8px 0; }
+    .tip { background: #fff8e6; border-left: 4px solid #F39C12; padding: 12px 16px; margin: 12px 0; border-radius: 0 8px 8px 0; }
+    .tip strong { color: #d68910; }
+    code { background: #ecf0f1; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+    .footer-manual { text-align: center; padding: 24px 40px; background: #2C3E50; color: #ffffff; font-size: 13px; }
+    .footer-manual p { color: #e8eaed; margin-bottom: 6px; }
+    .footer-manual a { color: #18BC9C; }
+    @media print { .manual { box-shadow: none; } body { background: #fff; } }
+  </style>
+</head>
+<body>
+<div class="manual">
+  <div class="cover">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ0AAACICAYAAAD9Pen+AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAFiUAABYlAUlSJPAAACYuSURBVHhe7X15cBxXft439wxmMBjcNwgQJEgAvCVRElcSV1yttKd2nY0rXm/FWbvKTlUqtbEr/yTlTbz5K/8kqThxJfYfLivXJhunnI29h7yrk6IkUrxvggSJ+wZmBnPfk+/3epoYkCAFrkRgGuoP/HFmul93v37ve7/j9ev3LMlksggTJh4DisUistms+iyHtfRpwsSGwSSdiccKu90Oq3U1zUzSmXhssFgsinBKLCtUM0ln4rHDZrUpjSckFJikM7Hh2FzSSVBzr5jYehAFpyk5hc3tMjFJ9slQVpGVjvLuE9O8mtgw6JHs5pGuXMvp6tdALdfEo0GPZOVz88wrryqqtqC+lLaZWDesVlZeKRo0EnK53OaSLpcvYGk5jnQ6h0K+tN3Ex8Jmt6Kp3guX017aYhxsLumIWCKNE2duY2QsjFA4x9LkRtPEPhi0DE6HBQ0BN75ybABNdb7SjhIMUHb5fH5zSTe/GMW//bM38LfHRzF0Owo4udEMbdaG1FKhiEC1DQM7a/En/+pb6O9t0fbpMEKD5X1sKukWlqL44z9/B298OIZb41E42IqN6KdsFIp0R/xeG3Ztr8W/+cNXsaunubSnBJN0H4+FpRj+5LV38dapcQxPRuGiryIOson7oYIuarrqKpJuWy3+9T//Kvq6m0p7CQMVW0UbMyloUzRZwabpiE8NFU46ujFs3aZokpNP43OuMs2r3rJtDhvsDjOyEEiR5CliXnd2BvAvfv9lbO9qKO1dDQfL0FnBbkrFkk5adnVdFfyNXrorpp+nw81G2Nbsw+9++wjaW2pLW1cgXAu4bKilVCoqknQFki6TyaNnbwd692+jtrPBUsEtdyNhYzm4nDZ0tgXgcTpKWzXYaBTq3Tbsa/Ojv8Vf2lp5qEzSUcul0jkMHunDnud2w85Wa5KuDKwx6dlfHWCIWQXavHY819uAw931pa2Vh8p3mFiw+XyuJHlTRAp51QitVG3lYpF3EQzQz2l66YaEaLjCPXKPwZKfulQYDE86LegofMZkpRulXO41t5WKLUG6ohT4Z05476tEtsmXEvHEyupSYaj8QOJzu2BhkLYSSBRhtdjgcNhRU+2EXXoGjNHAHzvEpfMz6Gr3u9HidZW2aiM7oixreyaDapcVfT0t8HpW9m80MQ1JOovFCpfTgY7mKkOOKXtckBjCbrPAJVIqr2IeSMZSuPbRMDpq3di/qwV7e1tQvYmkM6R5LdKeFAo5rYAdJKApShx2sof/0jSxkXxByXImj9lgCsePX8fsYhyNnc2wS/+eEE2XDYZhSKccaBbiKmeZuS9a6ERT+32WpWilsBykZBSH+EXKKZst4MqZYZz42Rkcen4Quw9upzYsbAbPVsFQmk7jmzwU017yMHEPdM3Fckonchi6OI6F6TA8Xje6+9vR0FqjdeORoJsJA9acEM4OG6VYZAmy/Kyy7TMkuqaST/W7oJWDgtQoyyWxnMF7Pz+HfK6I5770BGrkGbaY3wqAAUgnBcWCZfCgabci8vTnchSLtFjuXsvkbGURfqn5aMruXb5LsGWzOTB8ZQwfvnEae/f3ov9gN9wBB6z0f8VSFBRBRVRRarLBMIymU+9LMrfaU55Sn5R8/6zKPZBHYAVqtfGbs5ibCqp+u57+NjR31jJwoD5U0awmm8CzVTAM6UyUQVgjbY4aS+efxWJDNlXA2bcuIRVJYc+hPjR11cHtc6m0m860MpikMyKEaaw5iVhF9dvsDkyNzOPiBzdQXeNFx85mNG9vgM1hVRqv0mCSzohYUW+qKyk8H8Hc+AKW5kNo6WqkNKHK71Ed7aWQv6Jgks5gEJ/WKv4tAwLxc2WWhLGhCQRnQnA4HNi2uwN1LQH1uqLeMyJxw12iVgBM0hkFYkl1pSUEslsQWYpjamgOs+NLCDTV4NALg/ThHCgUcyqZJK88PWeSrrKhs2YVc7Suj0wyhwVGqZPDM/B4PWhsr0dDey39u9KLTbp2qyANp8MkXYVDOKN3CCvuiR+XB5bn4rhzZRy3boxg8Jk+bNvVhnwuowZLVKR6K4NJOgNAuoOFR9JPmaOGC05HceKN87C67Xjp147A63eqARBGgUk6I6BkJmWY0vx0GLevTSLPqLWxtQ5dfW1wOO1a14gws8K1nMAkXSVDiFYinESt+VQB18/fwftvn8czn9+HwSd2rOzXPgwBk3SbDWomFZWKCHnWYE4uV0RwMYGf//gEctkcXv76s6ht8sFqWzlWP4URYJLOAJDO34mhacSXk6ht9GPHYAfcXhmIWUYzXdUZQN2ZpNtskCR3O29FY5V4JBpPRoaIjF6ZwKVfXsbBA7sxcHA73AG7eoCvtJt+rIFgkq4SQPaI0lL8YY2IWGk7M8kCTv3iMuLRJHY/04em3ga4q50MGrTDjAqTdJUEsk4ebQnh4ssp9aQhOBOGy+tGV38bfHUeNa+L0WGSrhJAsikzqUDSWRyYujOPSx9ch6+mCp07W9CyvQF2u1V72mBwVATpZDAEy3PNyG1LQjenwp9yDrEAspkcRq6OYX5qCQ6nA9v3dKOxtZYhrMFtahk2hnR64ZaLidUg4TKpHCKLcWq5OTVkqXVbI+pbahipujQNt0XKrSI0nXSmS0OuRMsh2le9j/BpomROyyNPmXUpupTA1K1ZzIwtoq4xoEaNuKrsapYmI0apD8L6i1MIoctnCErBUD6x6Zdz6MKfiswiquvDguhCAmNDUxi5OYH+J7ajvbcZuby2auBWw6fXhqVsykQKK08Vls8X1HPCvPot37X51cR8GAa8n3ymiHQ8g2Q0+SvlfRVnFeFk5AgJlysiFU1j+Oo4gvNhVFV7GDi0orbRh0I+r5XnFsP6SaeaZ0nWAWmg2ZxIgZJFJiufBTWDpIhRSCdvWcnrj6lIDuHZGJamQshn87+y5lvFIRZBNp7nOSM4/svTsDhsOPbqEXhr3Cy/zX8T/3HBcvHaSHFxMYZkKoVUOoMUo6cMW58al1WCzJHhZHjpcTq1cfcsDouN2xwOJQJ5DminX2K322BTFSXvWBbhZAQmk91YeLw6kvZF5iCpcrsRS2Txp//1ON7+aGUCHTlONGSa+dhzZNcaE+jIOaxwu+zo7vDB7eaFS1l9ZEvE9PpZ1aErl7i7T8auRcJJvPmT82pimu6eRvQe7IDHJ8TQkq4LZWl1HzGfLuLq2du4yWi1tbMJ3X1taO2qZxlLorL7Kc/XJ0C724FunwsdDEzcrKu7+JTOv17Ydu7/8g8+Ojeu1ulaCsUQjiZIhhwS6SySFNHwopWEQDI2Xz51c6mbCNm/4ntYWb7842/5s9lspcVleWfqn7wQbFFTfYn2O3NxDCOTywhG0oq0OuT45o4GNHU1MpfatbTSkX4si+qzqvE74ZBpT0t/CushQimpoOzrPT+0n/PTIdy5MYWJkXlkkmnYeIHWnma4PaWIUkf5sQ/LQyldlpHq2NAsJsfm1YrPTx4ZRGN7QBHynmx8avBTk9ZQXFSxYrozubymaNI5NvK8augJ3mMslkIikdYkmVEWKkPtnqHpyvE4uT2t7iWv/P8RM2zp//y/LE7MpPDKiwPY39+EnnY/Otsb4fM51SzejXU1SlvJeWVWLk3TfTrQpwp7U9YGm1hW2ku0pFSmkLv/8G4MPLMLRSeZX9YwpVZlNcDujhp42XrvEm4dUE3hIcmVFmKpyqMmSfbW33yEMyeu4e98+2VMj0/jzs0RfPO7X1VdGQW6CYL7zsnj5eea+aJiLmSB4FwMP/rzv8WuwS688Moh2F1sPKK0S4doAccax38CtLKs2j12uDNsPGrmqwLiyRQVi1xHs1iJRBJJig6ZVaHa74PLbWdDtyhr5PNVwVdVpfFBlMEjZtPywx+fKoYjWXirnLzjHFtdGtlMFrEUWZ7K8uZtbAEyX5wWACiWUxw0ox6XjWbSDo/bxUzJRIXa1F1u5sZNUyzawEa7K6ZRCCWaTLSch6bVxuOXYwm89qMPceLsNEZm4sqEy5T1OnY/tQv9T68mnZxPMuBii+3pquF5qXse4WGkmGYRgZpyTL2JvAKtDOnDxbO48OFN+nJxFrILA0/248qpG7hxdghf+Z0voqEtQGJqxwrpeDL1vRz3kYY/ZR6W4cujSjweN7btakfHjlaN7Kq3uITSKe82gtIulT/5j1DWpOyQeyHHSh4knQR0HaxjMa/14i6xnGV7jtpOzQlTKmDxt0VkIkWJqmVfjvUufnmW2zOKB5rrlKQmVOlK5SBQde1xorHBj6Y6P6q9buVylcMSjSWKYuaC4TiWghEEQ1EshiIILycQ5UlTyTxbQ57mloSkmhV/SzMrRRJL/DySjoUnL4RYLQWSgj4bL+ykSa3idkkvywuJOVXlKj6dww0rCSbq++0PbuL6SBjz4QwcPFYjhFaoLdtb0MIKKdoKSsMK4YTsyryS3M2NVSSdUES7Wb3VFUo+JTdxu3Y+9Zvf5bmmPuOTpJftAjUjCPMmmlZGfsfox5148zLa22qx91A3qhsC6mXmm+eG8fw3D6OutUb1relHs1DUuXVClEMl43apm+VQEkPnhzEzOosjLx5AQ0c97CSDHFZ+qE6ou/n7VUhXSquTrq3KgW3051qp7fRJEwWsHpVGh3zLC/EKFiWi/VLUjmm6WwlxvagdRUNGoimSkOmEjDS/Kh7gp4RA2zrq0Le9GYM72+Ej8cqx/pk4S6myeTr5PPFyJErtx6iUN5PL0NmOJrEcjdMfSCqfIM7ApMhWFIqksMR9CUZpaWrOFDVoKC4+BKNZnieSSJHMVvqI9P2sGd68jSS1qZYUS1Pb8mYFTpuDzq8ELgxUxI+TirRnlEPspd8opFaLnJDMGYeLrUuOoUZmoKNFoNTCYr5LaQQel1uJoFDMoGDJwun2IBllHmn6g8spdErgsENbV3X89gzmJhexva9LdWm4vCuzgMr5na4qRbxySMXTqrGROVhZOZw+fpEKzYKmlnrsPNBNC+FgNFyAgxZDhjE9TtTTKjTRIjXZ89R0pY2E6mEQ5t0DmfEpv8arF0LCRDwJ7ibJpE5Zx6EE5hgXzCxEMUwl0tLgwcE9zfj2N46gtXn1yj6PTDpZzUa0l1xMWo/kVVpwlk6mOJp5SpYqV1PbsvJNASmSS0a/Frld1HFaboYHSkt5/Z1ruDwcxFwwpXwEMQcFVoqQrnFbE5q6m0gGaiGq9yJblGg0qWAxw36vlZ4ITTKPEa2Vp3uQYynliiSZbGObUy6BtGL+46X5Ic2fn2w8dhJENFuWeZUXWzI8/+x8DHZe20tiSmW4qIU8palSY2w8sVgaTg/9GZJFXAU5dSqf5T3l+NuurqtQpjkknVjOXLpAaxLmFjFBLvj9JCnzLd6BEE4Iui5IQiHoWullW9mJXGx9InZaCwn0q3hfPpm5UzVcmk4LCcjv0njFDGprUcisntKQtdk9Zb/azPNKWcg+KX/Js3KZpE5k6jb+SZBJU4NqlltdrZsuUBMtXtlUs0RFzjksJMmxwgfozw08S5/OKtFTmhqVKlXYw5t3Uru1sjXZxRzKSm1EnpUvkaB6MYqbNNKn1aekyKRXuoKKPL/6lGuxUWSphaORJK5cnkBDvY+F1aDIIo1HyCfI8zribszNMOihyaiu8/LabFTMlxBvFXiIVJJcLxKMIUdXQuL66pYAbGxdKh9skKrVPgKUSyBaioQoJ9ddKNJpX6xM6KYFcFPb2215uHlIFe/JzwbjEjdFGpwlBw/LvYrpnDrpKGI5XFSHErCJSL3Itauq3PTj6cMzuJQeBKdKR1eqyqMCT+nCqmGgYWf9rNkoCENOdC0TIrrdTvoN0k/HQtK1ilSIqpFHR3QhjoXxEC6dHsKOvdtw4LmB0p4VZJMZhBciOPvOFXTuasPA4R3U7OISrF2EVmqYbCqPS+8NkXhh+m4W7Ht2AG6fR7kpvwocJI2D5fSxYFnYHE5FPB3NJE8Hy6vDR+29nnM8JmzeldeNu033Lgo0maLVikWJnDTtpUTMvZjKh0kp2hJNJ/N9yLbUcgZDjCZPn7yM7t3taO1qpIajZlWS0aSQUeSXdcqWlyJIRBMqL/QEJARRounTEkgO0XBTt2exOBeEr74auw720Q90qa4RrcNdCKSJfF+PiCmT6+jXfJDI/1JGK/eRZhlpE0nep4Ak22vJY4IBSKdjpahUkQpxRMMoURuVKFO6lpCU6t1Q9SnHUsQ0xjO4fXVSzc1rZ6DRzohZpkpdeUacI1E1kdKSqDuTYQBFcyyPw8THLW8XPLv6U9M+TCxhYmiKptiJRkZzjZ0NcPAaKhInKUXk6Yz+fT2ySpHr111DpDhU46SInyvdHQV5cVbt2VwYiHSfHFIfUubCE7lzmbkyupTE26+fJhkc+MZvHEN9azWJJQmZXkpHKlCEx6gnMwxq3H7RVlak4/QXSVxxrSStpJPz5kno5fk4Jq5Nk3STGHhmB81xi5r2QSKK+1wx/RqPINrNrB/aUyUeyyDrPtrp57tXHhM+O6STQiyRSCJJWh+a1DG8/+YF7DmwEzv3dMHq4s5SiehpVA1R1G8yT7SNvFkvHeHh4DKJpEJiRUohk0So4dk4Tr57AXlHEU9/+QC81TIbJskm6UrnlOyoU1I2BfrFNyETnw3S6YUqhFPRLjAzuoj5ySAj2ix2DHaqB+3yiEpBT89PpRVLEKJIH2FjS53qLgjNB0k6skipLvpaPO/8VBjDNNfSH1nXFkD33k44PU6ep3Sie86pTroBkEh6gy71sfjMaDqlqeTTakMuU8CFE9dhLVjwuRcP0N+qUc8+xVQq34/pdLkX8hQiUF+jdgYXqemousTUSpQoo0ZuUnt+9P4VPPW5fejfv31VCZefb61zP06IHynEqwRsXdKxVjWTKK2cIo641YHZsUVcOX0LLqc497VoIOHU3Lyr1A+hKS8l5c67kM4XYKCRL2JpLkq/kPvzVkSDSbzz87PK3B595RAa2klkt02ZU53w5ee8KxsApeVUITzgghuUDx1bX9NJWdOkyoPr6FKcpFtQj7IaOxlNMqJ0+7Tnng9E2T4hplSex+dSZIqHktRuBSzNhDF6fQLLS8uob/Jj8IleeCXYUAepQ02UYUuTTqI80VJiUmVG1DFGkkszIdgddnT0taGu2U+TSlY8jBiyW98vnxTpWpG+6qIMgkjlaFJHcPb4Rezf141d9A/tHnkwJwlWDjOxAgOTTvrbKA+q0ZKGkicU0WAMk7dmMDE8A29NFfYd2Y3qGg/JqHW0fiyYRFJpIt2uBVTVuOEJuHD6rUtYXogyGOlBQ3cTXNRw0g8oHbSSB2WaJS+l/JgwuqbTmaBjhRl3IV0YC5NLGKH5szvtaG6vQ2t3IxxOGQPMhOshhJ6mlE5o5/Z7EGisQZiElueOO/f1wFfvhdUu4/u0DKj+NBP3wdCkW6sT4O4W+cK6T0eymByexcitcex+cjs6djSrTlr1wL2MnI8Kj8eD+pZ6bB9oQ/dgO1qo5WSUxqqARC7xCa6xVWFg0pFVzP29QcDdOs7T0Q+n8OEvz6tRIk9+4SACDX71GOuTQp7xemtcaJGxdvs7Udfi54XzvLbJsPXAwKQrq2L9ixCQItplfnoZw1cmEQ3HUdtUg517u+GWIfn3kPRXAi8gHb6BRp8atl7FaFaec5qcWx8MbV6VKeM/xTXRekrz8VfOgqELo3jvjfPoP7QDfYNdaoTGp9k5KmPL1KuWEsZ+eqf9TMDQpNM1i/h28idDxSVwuPDBdTV0SV7ra+5uUA/o1SOuT5kc6vLqKRhPLCVpkm9dMBDp7rddd+uYX6RrRDpr5ZnqwvQiqgMeDB7qQXW9B1bHY2CDfkpRtma08EgwAOmkQteuVBW9SuXbRMvZMTOyiKsnh+Aj4Zq21cLf7OV2Hv2w/rxPCD13Ju/Wj4ognbhFKqgsaQ+xVjL+Xh5SPxjcx2OsNu1pw/jQFIOHJfWmV1dfO+qaA49fA0n2HpZFE2ti00kn/WXyZphMU6F9l2HW2ndRIdRhpZRrgOzMZfKIBhOYuDWDbDqrnqfWt9aiSt61NNVPRWJTSSeaSIZ+xyjLmRySdP5TJJHMobIczyCdLsJaVC8Ylo5YDXHgw4sxpeXkEZe/3ocnXtgDDwln+lmVi019GywUjuN//NVJnL+xgOlwFnaSSI2u5T5ZPLd+Rxsa+tpoa4ta14SCjPSwwuWwo63GiVtXRnHr2iT6D2xDF9PXtwa0PjMT96HN7US316W9DWYra8gb7CJsKuniiTROnrmJydk4otRq92LZ6ULI7YLq6xdCirPH71aLDdYC1XQkhKmxeYSWE3jpG4fVqBHTx3owTNIRYgJlagk1P0ppWzlOjYbwwUgIwXQOOapALbCwqMAhEYnj7BsnMbCnG8++eABuaj0ZSm6S7sGoFNKt7SxtEERzOWUCHrcDVWtIgSSL0czKp6blNMhENy6PE4ef249d+3pQFXCp0b+SRB8tbKJysamk+zhkqQlTary3RlCJDVR8wN8ujwO7921H27Ym1flbxkkTFY6KJt39sKgRHqLKRLPJskVOkk94KWJqOGOg4kknmk0myFEibwuXQZ8iQkyqMquEybvKR0WTTuaX8zlkeitoMwvZbWqqK6/dorapMWxKxWlQhBMza5raikZFk67GaUFXtY3RlgNtfjfaarxor3ais9qOdq8NDpJSiKaLCWNgU7tMVqE8FyVNtRRLIRhPQ3thi+3Dwgi1IGs4FJHhlhvJHBLyuMzEumD2092LNUj3IMhz2kg2j3dnIwhnZPor056uB2Y/3SdAmsFDNKdNM2s+YzUeKpN0wqOHcMlGojkopn4zJgyp6YRs+uhzUXSi7Uz5eOF/UmKb3lgr06fT8YDSiefyWEpncWo+ikjGHFGyXnR6neitdjPyl7XB9HnRiA1mYeWQ7hGQpU8XzxcwFk0hqZ5QmFgPah121DkdCMjqRjKOf5NgLNKV5VTmCokzkJDuFBPrg6xy4bRY1asB8grlXZia7iEoyym9lPKfJtaBcm6pl5p0mKR7CMpzusEFtWWwVm1vcFkaK3qVwtFFCk+X9eBR029VlJehLhsMQ3aZmDA2DBm9KpRyHY0nEFqOYWY+ikwmp228B7I6otfrxI6uZsi6VrJ647Vb04gnUqUUGmQx5V29baj2uSAL503NhBFcjiNRlk7W06qt8aC5oQb+ag9m5sIYnwmpdI211aj2ygqMFuYpiZbGABoa/Lh5e1otM/ogyDn9fg9qqqt4Tjd8VTyHdGmU18wmaKTHBeOSroSJ6UVW6gxOfHAH4URGGw8l0Ed1Fi2oIYk6Wmvw6ksH0FBXjaVgHK/98H1MLy7LYlvq3QvpPPV5XHj56AB2b2+C2+XAOydv4urNWczOR7Te6KysJGjF3sFW9Pe1ozbgxfFTt3FxaBqzC1F0NAdQx21O5mF2PowjT/biwEAH/udfnsJcUK5FwyKz/Aj0gQr8kHVs62v9aKz3oqmpGrt76klYktrn0dKUYwuQz/CkuzI0iffeH8Z/+uMTmEySdA1V2g5Z1EGWVsrb0N3sweE9Tfhn//hL6GhvwMhoEL/z3ddwdSoES60HHpddvfIoK3V/8wtd+NaXDqB/Zwf+9L+dwOtv38HVWyHAR7KEkggw3Xf+wQHsHmhBnoT+96+dw+hURHXhWPlbVgGUWT7jsQz+4W8+iVdf3Inf/97/wRA1IupconbV3HlqsVTp78mRRWwfMmjByl319W5859Vd+MqxQTy5t1u7l3JsAdLZvv/97/+g9N2QUMtBUkPJOhCRXBZTwRh8JI+FFSnrue7pbcYXjuzAF4/uxs6eJhJLFh2m9qM5kxnQs4Uc0mlZP6ugOBAOp9BMLdPb3YCAmDu/Gy6nBdMkzZ6dzfi7X9uPo0d3IhRN4cSZMVy6uYi9u1vw9762B6+8sANejx2zNMuRmQSe3t+JF5/bgQZqsIbmapLRgUgsq5RxV7MX3371II4914v9/Y00rRbEsynMhBKIRDJqrVW/366WI3fIisk6TNJtPoRwgYCHpLNgdDaMOxMh7OttZEXZkMkWSboGvELCvXy0X71hJiT1uO3oH2xDwZLH7FwIy9RKDprZKmq80ekYAiRjd3sNDgy2o6HWTUudxYXL0zjyVA9+6zuHsWd3G83uHH727hBmg2k8/1QXfvPrg3j5+T6S2orocgKevBVHDnfj+ed3YO+eVniqnFiOpOn/RUDe04TW4nu//RyOfW47BnbWoa7Wjngqg6mFCKZmk8izMbicQG9Xo7YcuZBtCxBOsCWiV3H65+dDiFBL+RxufP3Ybgz2tyDMgOHyrSnMLYTUKOPyTnj5LUPKFAlJlE5qnt09NfD4LOqYv/7FJYTC2vKaqrYLZECx5C/eg9nZEK5fG0cymcazT3Tjn/6jo/jD7x/DsS9sV5MxyoK94reJG5csUKvSf5SscLMKPDrbGvC1lw7hKy8M4JmBNvpzVbg9toSfvDmEcGR1sLMVYHzSsfZk/pPLN+dZQXG0N3mwp68Fuzpr0eSzKzM4tRDD3GIcslq2doj2J99k4IUEvT1d9Xjh2V467y5MLyRw7toChu7MI0hzrdgSY+WnVlav7mX6o9R8fmqwG7eD+OHrN/GD/3wcP/rZRaU9u7cxGGiqUb7aqnd2S6IyTlEzepL9Eri0NfvR19NAv8CGYCyH2cU0lqg1k9SAWwmGJ10mm6eflCLpgliOplEfoA8mryfSlNaSELF0AVPzUYxNLiG9RpeKrNea5PYWRp5HnuxBX3c9t1pwc3wZJ8+NYXwqyN+kiRC27G20Xqb7Is3p4X0dsDA4+OjaHP7i/17E//rpFbx7ahQTNKOJ1NpdOA9CHd2EzvaAWgogniogmsjT9KfYqEh2na0aYw0Nw5MulqDzPR/D9EyK5k1MmA0fnbuNkfFFWO0uEsKJxVAMt+/IyoT3awwhXTSVVI57T2stvnqkB3t66hFP5PDm+7dxbXiBpcRiqqZf5aaJLaGx3o8n9m3D9757BL/2pd3Y1ukHrTSuiNZ7Yxj/7i/ew4nTd0qp1wdZD7+K16CrqSJb4VeWUa5MnbaVYHjShWl+xqeWEKc2sFjzsBQzuH5rVnXa2qwFeOm8LdC0XrwxR82zYh7LUWAxyFJOfp8bzz/dp6JR6SKbCyVx7sYCTpydRDSbg4XEtEkgSU0kWlM0UGtzFb5ytA9/8FtH8Hu/fggH+poRj2ZweWgR565O0/ROrds8JlJpugMJ1f0CW5HXKsLv9cBdRvatAMOTbmGRWmxkHulcBm0tPuzf1UQtVI2ujgD6e+vh9dgwvxTD5eEggpEk/TeqEc2dWoF02PK3aJq+HW04MNCOgd46ZVGHx8O4cGMWcQYlsuK1BB9y6CQj5ZMXxnD++hTqatz49Vf24u9/cx+OPtGF5oCXJj+Pkckgbo3MqScgD4N0TKdJ4Om5KP3IBWRoxr30R+sCjMz9bipYhrvlMLiZNTzpZhaW6c/NIJlL4+mnuvFPfu8lJX/wuy/ht3/jCCvPiZlgEnemaYIXosoc3wdZP7M0Z4pEtQcGWvH1l/aohetiiSwJQVO34s4pnLs8iT/77yfxR//hTbzx4W0Voe7Y1oT9jD73kvhVHjs1XA7LJLr0AT4MMvtomBru8s1FvHd6BtlkHp31PuyReZOrHIroWwmVfzt6qy5r2WKuZubDePfD63j/7BiGJ2KoYeVkUymMjs3DxUhQVpaempqHW2YGYFCRYYT7wekRnDw/iqs3p/DB2WGavlnlqLtoWscnQnibPpxosMY6L57e34VdXX7UVjtU8CqXl6kt8lSUEvHmqJni0Thm5xM87xj+8ifn+DmMa2wA49MRpFN51RHtcjlx6eoYLl8fw9zcEqwkoDwsCTOqPnP+Dl5/+xL+90/P4T/+l1N4/f07mFlO0o/LYy/N9NdfGlTPeVX0K+pVZAvAkJ3DsWQKkzNh/PgnF5S/Nb6QgMdJv4ykiMfS2N7bimvXp/GLX1zF+FwEKTrjYioT1DoyAU+aEe/JC6O4cG1addYmGSlmkzlE6cN1dQYYyZJsfo/q+1taILGoJdOJDA5SAz65v1OZvBu3ZnCJplWizAJJElxaxp078zh3ZYaNIISAz4FnD23D4I5mvHf8Js5cGcfoTAjhuDYfX455SMWTuHZrDh9dnsLxM2OqeyRAU71rWyO+TD/x5ed3qkEAskjKXejkMyoB2WANqbglmpNHRe+9MYlrVxZU9DlF3+6D87P4m7cmMBNO4cLFBfz1Xw3hNn2yEAkjgwEuXFvC2csLOHttDj9+ZxjvXZzG6GwESzRtVy5N4u2fX1ODAeT88qTjpRcG0dMQwPLIEgr0tyADCkqQ3pdMzoK2Bg/kgcEsNeTr/+8GzpwaQz6TxrHDbTh6mP5dQy2OvzWKd94bx9BUFGGSW/IzNr+Mnx6/g5+8PYpT5+eQ5TH9XV586/Nd+KPvvYhvfnEPtZwX9q1mWwnjPPAvy2UynVER6VtvDSNIrQc3K0bZPwuq3W68fKwPo7cXcfbsBOCjSrDLkwSmyRTQ1OBDXa0bY9Q6MqG29loekSrCx3THvrAT7a01KqiIUGueOzeB8+cnaS7TOHCwA0/Rb6ytqcL14TlcGpqF1VKAkya8SA06ymAlL8OU6quwd2cjtm9rgNvlxs9+dgUL0rnsYR5oytU1xUlUndVWtUR7Nfc1k8CtTdXY0dOK6ipXaebRrQWxNIYdri4RX5Z1pnNGh1STcEz8sI/x3++DuE5ybPlLKzlqPVlFMZZIKHJJP5rdblfnFjNpoYOmpp3llcP08ex2BzxuGQ8ndNKGTK2Vz3Ksdd2tilwuZ2DSlX7c3VT6Ul5vj3pj+qGrHluRLUKYAjWTPDor1z5y/nKaSBSqhiiVjpf09+VzDax13a0KQ5NuVW0/aPtmo1LztYkQ0hnLS5WK06UcD9q+2ajUfG0CxGLITKryaSzSmTA0ZAiaEM8knYkNg2g5gUk6E48fwrUy/9YknYkNh0k6E48d4sfl8jnTvJp4/NAj1nxBCyB0mKQz8VihR6zlMEln4rFCN6nlsK610YSJTwrdtN4P4P8DWokzQxNxkwgAAAAASUVORK5CYII=" alt="ANSD" class="cover-logo" />
+    <h1><i class="fas fa-book-open"></i> Manuel utilisateur</h1>
+    <p class="subtitle">Tableau de Bord Suivi de la Collecte</p>
+    <p class="subtitle">Enquête sur les Marges de Commerce et de Transport</p>
+    <span class="badge">ANSD-2026</span>
+  </div>
+
+  <div class="toc">
+    <h2><i class="fas fa-list"></i> Sommaire</h2>
+    <ul>
+      <li><a href="#presentation"><i class="fas fa-info-circle"></i> Présentation</a></li>
+      <li><a href="#connexion"><i class="fas fa-sign-in-alt"></i> Connexion</a></li>
+      <li><a href="#accueil"><i class="fas fa-home"></i> Accueil</a></li>
+      <li><a href="#configuration"><i class="fas fa-cog"></i> Configuration KOBO</a></li>
+      <li><a href="#donnees"><i class="fas fa-table"></i> Données</a></li>
+      <li><a href="#extraction"><i class="fas fa-download"></i> Extraction</a></li>
+      <li><a href="#monitoring"><i class="fas fa-chart-line"></i> Monitoring</a></li>
+      <li><a href="#cartographie"><i class="fas fa-map"></i> Cartographie</a></li>
+      <li><a href="#qualite"><i class="fas fa-clipboard-check"></i> Contrôle Qualité</a></li>
+      <li><a href="#alertes"><i class="fas fa-bell"></i> Alertes</a></li>
+      <li><a href="#roles"><i class="fas fa-user-shield"></i> Rôles et permissions</a></li>
+    </ul>
+  </div>
+
+  <section id="presentation">
+    <h2><i class="fas fa-info-circle"></i> Présentation</h2>
+    <p>Le <strong>Tableau de Bord Suivi de la Collecte</strong> est une application web qui permet de suivre en temps réel les données collectées via <strong>KOBO Toolbox / KOBO Collect</strong>, de les visualiser, de les filtrer par enquêteur, de modifier ou rejeter des questionnaires, et d'exporter les données ou des rapports.</p>
+    <p>Après connexion avec un code d'accès, l'application se connecte automatiquement à KOBO (si une configuration est enregistrée) et affiche les indicateurs et données selon votre rôle.</p>
+  </section>
+
+  <section id="connexion">
+    <h2><i class="fas fa-sign-in-alt"></i> Connexion</h2>
+    <p>Au démarrage, saisissez votre <strong>code d'accès</strong> (ex. ADMIN01, SUP01, Agent_01) dans le champ prévu et validez avec le bouton de connexion ou la touche Entrée.</p>
+    <div class="step">La connexion automatique à KOBO (chargement des données) se fait <strong>après</strong> votre authentification.</div>
+    <p>En cas de code invalide, un message d'erreur s'affiche. Vérifiez le code fourni par votre administrateur.</p>
+  </section>
+
+  <section id="accueil">
+    <h2><i class="fas fa-home"></i> Accueil</h2>
+    <p>La page d'accueil affiche un résumé (KPIs) : nombre de soumissions, commerçants, enquêteurs actifs, taux de validité. Des cartes d'<strong>accès rapide</strong> permettent d'ouvrir directement les onglets Monitoring, Cartographie, Contrôle Qualité, Extraction et Configuration.</p>
+    <p>Un bouton <strong>Télécharger le manuel</strong> permet d'obtenir ce guide au format HTML.</p>
+  </section>
+
+  <section id="configuration">
+    <h2><i class="fas fa-cog"></i> Configuration KOBO</h2>
+    <p>L'onglet <strong>Configuration</strong> (réservé en général aux administrateurs) permet de :</p>
+    <ul>
+      <li><strong>URL du serveur KOBO Toolbox</strong> : adresse de votre instance (ex. https://kf.kobotoolbox.org)</li>
+      <li><strong>Clé API (Token)</strong> : token personnel généré dans KOBO (Profil &gt; Token)</li>
+      <li><strong>Projet / formulaire</strong> : après avoir cliqué sur « Charger », sélectionnez le projet dans la liste, puis « Sauvegarder &amp; Charger » pour enregistrer et charger les données</li>
+    </ul>
+    <p>Vous pouvez aussi utiliser une connexion par <strong>identifiant et mot de passe</strong> (KoboconnectR) si l'option est proposée.</p>
+    <div class="tip"><strong>Conseil :</strong> Créez un export nommé dans KOBO (DONNÉES &gt; Téléchargements &gt; Enregistrer la sélection sous…) pour que l'export direct depuis l'application fonctionne.</div>
+  </section>
+
+  <section id="donnees">
+    <h2><i class="fas fa-table"></i> Données</h2>
+    <p>L'onglet <strong>Données</strong> affiche la liste des questionnaires chargés (avec filtres par rôle). Vous y trouvez :</p>
+    <ul>
+      <li>Un <strong>filtre par enquêteur</strong> et un résumé « Soumissions par enquêteur »</li>
+      <li>Le tableau des données avec les boutons <strong>Modifier</strong>, <strong>Rejeter</strong> et <strong>Gérer les rejetés</strong> dans la barre du tableau</li>
+    </ul>
+    <h3>Modifier un questionnaire</h3>
+    <p>Sélectionnez <strong>une seule ligne</strong> dans le tableau, puis cliquez sur <strong>Modifier</strong>. Une fenêtre s'ouvre avec tous les champs de la ligne (sauf l'ID). Modifiez les valeurs souhaitées et enregistrez. Les modifications sont appliquées à l'affichage et aux exports.</p>
+    <h3>Rejeter des questionnaires</h3>
+    <p>Sélectionnez une ou plusieurs lignes et cliquez sur <strong>Rejeter la sélection</strong>. Les questionnaires rejetés sont exclus des statistiques et exports. Utilisez <strong>Gérer les rejetés</strong> pour voir la liste et éventuellement les restaurer.</p>
+  </section>
+
+  <section id="extraction">
+    <h2><i class="fas fa-download"></i> Extraction</h2>
+    <p>L'onglet <strong>Extraction</strong> permet d'exporter les données :</p>
+    <ul>
+      <li><strong>Export direct KOBO (toutes les colonnes)</strong> : télécharge le fichier XLSX tel que généré par KOBO Toolbox (toutes les variables du formulaire). Nécessite une configuration avec URL + token.</li>
+      <li><strong>Export des données de l'app</strong> : exporte les données actuellement chargées dans l'application (Excel ou CSV), avec éventuels filtres (période, type de commerçant). Toutes les variables présentes dans les données sont exportées.</li>
+      <li><strong>Rapport professionnel</strong> : génère un rapport HTML (ANSD) avec indicateurs et tableaux.</li>
+    </ul>
+    <p>Vous pouvez cocher « Toutes les dates » pour ignorer le filtre de période, et choisir le format Excel ou CSV pour l'export des données de l'app.</p>
+  </section>
+
+  <section id="monitoring">
+    <h2><i class="fas fa-chart-line"></i> Monitoring</h2>
+    <p>Le <strong>Monitoring</strong> affiche des graphiques d'avancement : évolution des soumissions, répartition par type de commerçant, par enquêteur, progression horaire, classement des enquêteurs, dernières soumissions. Les filtres (type, période, région, département, commune, milieu) permettent d'affiner la vue.</p>
+  </section>
+
+  <section id="cartographie">
+    <h2><i class="fas fa-map"></i> Cartographie</h2>
+    <p>La <strong>Cartographie</strong> affiche une carte avec la répartition géographique des points de collecte (si les données contiennent latitude/longitude). Des filtres et une animation temporelle peuvent être disponibles selon la configuration.</p>
+  </section>
+
+  <section id="qualite">
+    <h2><i class="fas fa-clipboard-check"></i> Contrôle Qualité</h2>
+    <p>L'onglet <strong>Contrôle Qualité</strong> permet de visualiser les erreurs par type, par enquêteur, le détail des fiches, les paradata (durée des enquêtes, performance) et les enquêtes suspectes. Un export du rapport QC est possible.</p>
+  </section>
+
+  <section id="alertes">
+    <h2><i class="fas fa-bell"></i> Alertes</h2>
+    <p>Les <strong>Alertes</strong> permettent de configurer des seuils (inactivité, taux d'erreur, prix aberrant, objectif fiches/jour) et de visualiser les alertes actives par type et par enquêteur. Cliquez sur « Analyser » pour recalculer.</p>
+  </section>
+
+  <section id="roles">
+    <h2><i class="fas fa-user-shield"></i> Rôles et permissions</h2>
+    <ul>
+      <li><strong>Administrateur</strong> : accès à tous les onglets et à toutes les données.</li>
+      <li><strong>Superviseur</strong> : accès aux données des enquêteurs de son équipe uniquement.</li>
+      <li><strong>Enquêteur</strong> : accès à ses propres soumissions uniquement.</li>
+    </ul>
+    <p>L'enquêteur est identifié par la colonne <code>id_enqueteur</code> dans les données (ou équivalent selon le formulaire). La date/heure de soumission utilise <code>_submission_time</code> (KOBO Collect).</p>
+  </section>
+
+  <div class="footer-manual">
+    <p>&copy; ANSD-2026 — Tableau de Bord Suivi de la Collecte</p>
+    <p>Manuel généré depuis l'application. Pour toute question, contactez votre administrateur.</p>
+  </div>
+</div>
+</body>
+</html>
